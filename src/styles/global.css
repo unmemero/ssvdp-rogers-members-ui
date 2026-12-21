@@ -1,0 +1,111 @@
+:root {
+  /* Core brand (SSVP USA + LA 2026) */
+  --ssvp-blue: #006ba8;
+  --ssvp-blue-mid: #214c8e;
+  --ssvp-blue-dark: #173563;
+
+  /* CTA (use ONLY for donate/volunteer/signup buttons) */
+  --ssvp-cta: #dd6628;
+  --ssvp-cta-accessible: #b84e17;
+
+  /* Support accents */
+  --ssvp-green: #365c4c;
+  --ssvp-cyan: #0f878a;
+  --ssvp-red: #8e2929;
+  --ssvp-iris: #5a2a85;
+  --ssvp-plum: #3f1f5d;
+
+  /* Neutrals */
+  --bg: #f5f7fa;
+  --surface: #ffffff;
+  --text: #454545;
+  --text-dark: #1a1a2e;
+  --border: #d1d9e6;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text);
+}
+
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  inline-size: 1px !important;
+  block-size: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+.skip-link:focus-visible {
+  position: fixed;
+  inset-block-start: 0.75rem;
+  inset-inline-start: 0.75rem;
+  z-index: 1000;
+  padding: 0.65rem 1rem;
+  border-radius: 6px;
+  background: var(--ssvp-blue-dark);
+  color: #ffffff;
+  font-weight: 700;
+  text-decoration: none;
+  outline: 3px solid #ffffff;
+  outline-offset: 2px;
+}
+
+.header-nav-link {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 40px;
+  padding: 0.35rem 0.7rem;
+  border-radius: 6px 6px 0 0;
+  border-block-end: 3px solid transparent;
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 0.9375rem;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.header-nav-link:hover {
+  background-color: rgb(255 255 255 / 0.14);
+}
+
+.header-nav-link:focus-visible {
+  outline: 3px solid #ffffff;
+  outline-offset: 2px;
+}
+
+.header-nav-link[aria-current='page'] {
+  background-color: rgb(255 255 255 / 0.18);
+  border-block-end-color: #ffffff;
+  font-weight: 700;
+}
+
+.quicklink-card {
+  text-decoration: none;
+  color: inherit;
+  transition:
+    border-color 150ms ease,
+    box-shadow 150ms ease,
+    transform 150ms ease;
+}
+
+.quicklink-card:hover {
+  border-color: var(--ssvp-blue);
+  transform: translateY(-1px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .quicklink-card {
+    transition: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .header-nav-link[aria-current='page'] {
+    border-block-end-color: Highlight;
+  }
+}

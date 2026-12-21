@@ -1,0 +1,141 @@
+{
+  "brand": {
+    "title": "Sociedad de San Vicente de Paúl - Conferencia Mother Theresa",
+    "subtitle": "Página de Miembros",
+    "footer": "Sociedad de San Vicente de Paúl - Conferencia Mother Theresa — Página de Miembros (prototipo local, sin servidor conectado)",
+    "skipToMain": "Saltar al contenido principal",
+    "drawerTitle": "Navegación de Página de Miembros",
+    "toggleMenu": "Abrir o cerrar el menú de navegación",
+    "languageSelectorLabel": "Selección de idioma"
+  },
+  "nav": {
+    "primaryLabel": "Navegación principal",
+    "mobilePrimaryLabel": "Navegación móvil principal",
+    "home": "Inicio",
+    "schedule": "Horarios",
+    "calendar": "Calendario",
+    "specialEvents": "Eventos Especiales",
+    "meetingMinutes": "Actas de Reunión",
+    "documents": "Documentos",
+    "trainings": "Capacitaciones"
+  },
+  "preview": {
+    "ariaLabel": "Controles locales de vista previa de roles",
+    "badge": "Vista Previa Local",
+    "memberLabel": "Miembro:",
+    "activeRolesLabel": "Roles activos:"
+  },
+  "roles": {
+    "member": "Miembro",
+    "president": "Presidente",
+    "vice-president": "Vicepresidente",
+    "treasurer": "Tesorero",
+    "secretary": "Secretario",
+    "call-intake": "Atención de Llamadas",
+    "portal-admin": "Administrador del Portal"
+  },
+  "home": {
+    "pageTitle": "Inicio | Sociedad de San Vicente de Paúl - Conferencia Mother Theresa | Página de Miembros",
+    "heading": "Inicio del Portal de Miembros",
+    "signedInAs": "Sesión local como {{name}} ({{roles}})",
+    "quickLinksHeading": "Enlaces Rápidos",
+    "quickLinksConfigHint": "Configurado localmente en {{file}} (título y URL).",
+    "badgeExternal": "Externo ↗",
+    "badgePortal": "Portal",
+    "opensInNewTab": "(se abre en una nueva pestaña)"
+  },
+  "schedule": {
+    "pageTitle": "Horarios | Sociedad de San Vicente de Paúl - Conferencia Mother Theresa | Página de Miembros",
+    "heading": "Horarios e Inscripciones",
+    "subtitle": "Listas de turnos de voluntariado estilo SignUpGenius. Los cambios se guardan solo en la memoria del navegador por ahora.",
+    "createSheetButton": "+ Crear Hoja de Inscripción",
+    "permissionsPrefix": "Permisos actuales ({{roles}}):",
+    "canCreateSheet": "Puede crear hojas de inscripción (Tesorero).",
+    "cannotCreateSheet": "Creación de hojas restringida al Tesorero.",
+    "canManageOthers": "Puede editar o eliminar la inscripción de cualquier miembro (Directiva / Atención de Llamadas).",
+    "canManageSelfOnly": "Solo puede inscribirse y editar o eliminar sus propias inscripciones.",
+    "sheetsNavLabel": "Hojas de inscripción",
+    "createdBy": "Creada por {{author}}",
+    "tableCaption": "{{title}} — Turnos de Voluntariado",
+    "colDateTime": "Fecha y Hora",
+    "colTask": "Rol / Tarea",
+    "colSpots": "Cupos",
+    "colSignedUp": "Inscritos",
+    "colActions": "Acciones",
+    "spotsFilled": "{{filled}} / {{capacity}} ocupados",
+    "openNoSignups": "Disponible — aún sin inscritos",
+    "slotFull": "Turno lleno",
+    "edit": "Editar",
+    "remove": "Eliminar",
+    "signUp": "Inscribirse",
+    "addMember": "+ Agregar Miembro",
+    "editAriaLabel": "Editar la inscripción de {{memberName}} para {{task}}",
+    "removeAriaLabel": "Eliminar la inscripción de {{memberName}} para {{task}}",
+    "signUpAriaLabel": "Inscribirse en {{task}} el {{date}}",
+    "addMemberAriaLabel": "Agregar miembro a {{task}} el {{date}}",
+    "statusCreatedSheet": "Se creó la hoja de inscripción \"{{title}}\".",
+    "statusUpdatedSignup": "Se actualizó la inscripción de {{name}}.",
+    "statusSignedUp": "Se inscribió a {{name}}.",
+    "statusRemovedSignup": "Se eliminó la inscripción de {{name}}."
+  },
+  "createSheetModal": {
+    "title": "Crear Hoja de Inscripción",
+    "errorMissingTitle": "Por favor ingrese un título para la hoja.",
+    "errorMissingSlotFields": "El turno {{index}} requiere fecha, hora y rol/tarea.",
+    "sheetTitleLabel": "Título de la hoja",
+    "descriptionLabel": "Descripción",
+    "slotsHeading": "Turnos del Horario",
+    "slotNumber": "Turno {{index}}",
+    "removeSlot": "Eliminar turno {{index}}",
+    "dateLabel": "Fecha",
+    "timeLabel": "Horario",
+    "timePlaceholder": "ej. 9:00 AM – 12:00 PM",
+    "taskLabel": "Rol / Tarea",
+    "taskPlaceholder": "ej. Atención de Línea de Ayuda",
+    "spotsLabel": "Cupos",
+    "addAnotherSlot": "+ Agregar otro turno",
+    "cancel": "Cancelar",
+    "submit": "Crear Hoja"
+  },
+  "signupModal": {
+    "editTitle": "Editar Inscripción",
+    "createTitle": "Inscribirse al Turno",
+    "errorMissingMemberName": "Por favor ingrese el nombre del miembro.",
+    "memberNameLabel": "Nombre del miembro",
+    "memberNameReadOnlyHint": "Los miembros pueden inscribirse o editar bajo su propio nombre. La Directiva y Atención de Llamadas pueden editar o asignar a otro miembro.",
+    "notesLabel": "Notas (opcional)",
+    "notesPlaceholder": "Detalles de disponibilidad o notas del turno",
+    "cancel": "Cancelar",
+    "saveChanges": "Guardar Cambios",
+    "confirmSignup": "Confirmar Inscripción"
+  },
+  "placeholders": {
+    "comingSoon": "Próximamente",
+    "badge": "En construcción",
+    "calendar": {
+      "pageTitle": "Eventos del Calendario | Sociedad de San Vicente de Paúl - Conferencia Mother Theresa | Página de Miembros",
+      "heading": "Eventos del Calendario",
+      "description": "Espacio reservado — la funcionalidad del calendario se agregará más adelante."
+    },
+    "specialEvents": {
+      "pageTitle": "Eventos Especiales | Sociedad de San Vicente de Paúl - Conferencia Mother Theresa | Página de Miembros",
+      "heading": "Eventos Especiales",
+      "description": "Espacio reservado — la gestión de eventos especiales se agregará más adelante."
+    },
+    "meetingMinutes": {
+      "pageTitle": "Actas de Reunión | Sociedad de San Vicente de Paúl - Conferencia Mother Theresa | Página de Miembros",
+      "heading": "Actas de Reunión",
+      "description": "Espacio reservado — el archivo de actas de reunión se agregará más adelante."
+    },
+    "documents": {
+      "pageTitle": "Documentos | Sociedad de San Vicente de Paúl - Conferencia Mother Theresa | Página de Miembros",
+      "heading": "Documentos",
+      "description": "Espacio reservado — los documentos de la conferencia se agregarán más adelante."
+    },
+    "trainings": {
+      "pageTitle": "Capacitaciones | Sociedad de San Vicente de Paúl - Conferencia Mother Theresa | Página de Miembros",
+      "heading": "Capacitaciones",
+      "description": "Espacio reservado — las capacitaciones para miembros se agregarán más adelante."
+    }
+  }
+}

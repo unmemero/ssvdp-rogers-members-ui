@@ -1,0 +1,141 @@
+{
+  "brand": {
+    "title": "Society of Saint Vincent de Paul - Mother Theresa Conference",
+    "subtitle": "Members Page",
+    "footer": "Society of Saint Vincent de Paul - Mother Theresa Conference — Members Page (Local UI Husk, no backend connected)",
+    "skipToMain": "Skip to main content",
+    "drawerTitle": "Members Page Navigation",
+    "toggleMenu": "Toggle navigation menu",
+    "languageSelectorLabel": "Language selection"
+  },
+  "nav": {
+    "primaryLabel": "Primary",
+    "mobilePrimaryLabel": "Mobile primary",
+    "home": "Home",
+    "schedule": "Schedule",
+    "calendar": "Calendar",
+    "specialEvents": "Special Events",
+    "meetingMinutes": "Meeting Minutes",
+    "documents": "Documents",
+    "trainings": "Trainings"
+  },
+  "preview": {
+    "ariaLabel": "Local role preview controls",
+    "badge": "Local Husk Preview",
+    "memberLabel": "Member:",
+    "activeRolesLabel": "Active roles:"
+  },
+  "roles": {
+    "member": "Member",
+    "president": "President",
+    "vice-president": "Vice President",
+    "treasurer": "Treasurer",
+    "secretary": "Secretary",
+    "call-intake": "Call Intake",
+    "portal-admin": "Portal Admin"
+  },
+  "home": {
+    "pageTitle": "Home | Society of Saint Vincent de Paul - Mother Theresa Conference | Members Page",
+    "heading": "Member Portal Home",
+    "signedInAs": "Signed in locally as {{name}} ({{roles}})",
+    "quickLinksHeading": "Quick Links",
+    "quickLinksConfigHint": "Configured locally in {{file}} (title and URL).",
+    "badgeExternal": "External ↗",
+    "badgePortal": "Portal",
+    "opensInNewTab": "(opens in new tab)"
+  },
+  "schedule": {
+    "pageTitle": "Schedule | Society of Saint Vincent de Paul - Mother Theresa Conference | Members Page",
+    "heading": "Schedule & Signups",
+    "subtitle": "SignUpGenius-style volunteer shift sheets. Changes stay in browser memory for now.",
+    "createSheetButton": "+ Create Signup Sheet",
+    "permissionsPrefix": "Current permissions ({{roles}}):",
+    "canCreateSheet": "Can create signup sheets (Treasurer).",
+    "cannotCreateSheet": "Sheet creation restricted to Treasurer.",
+    "canManageOthers": "Can edit or remove any member signup (Officer / Call Intake).",
+    "canManageSelfOnly": "Can sign up and edit or remove your own signups only.",
+    "sheetsNavLabel": "Signup sheets",
+    "createdBy": "Created by {{author}}",
+    "tableCaption": "{{title}} — Volunteer Slots",
+    "colDateTime": "Date & Time",
+    "colTask": "Role / Task",
+    "colSpots": "Spots",
+    "colSignedUp": "Signed Up",
+    "colActions": "Actions",
+    "spotsFilled": "{{filled}} / {{capacity}} filled",
+    "openNoSignups": "Open — no signups yet",
+    "slotFull": "Slot full",
+    "edit": "Edit",
+    "remove": "Remove",
+    "signUp": "Sign Up",
+    "addMember": "+ Add Member",
+    "editAriaLabel": "Edit {{memberName}}'s signup for {{task}}",
+    "removeAriaLabel": "Remove {{memberName}}'s signup for {{task}}",
+    "signUpAriaLabel": "Sign up for {{task}} on {{date}}",
+    "addMemberAriaLabel": "Add member to {{task}} on {{date}}",
+    "statusCreatedSheet": "Created signup sheet \"{{title}}\".",
+    "statusUpdatedSignup": "Updated signup for {{name}}.",
+    "statusSignedUp": "Signed up {{name}}.",
+    "statusRemovedSignup": "Removed signup for {{name}}."
+  },
+  "createSheetModal": {
+    "title": "Create Signup Sheet",
+    "errorMissingTitle": "Please enter a sheet title.",
+    "errorMissingSlotFields": "Slot {{index}} requires a date, time, and role/task.",
+    "sheetTitleLabel": "Sheet title",
+    "descriptionLabel": "Description",
+    "slotsHeading": "Schedule Slots",
+    "slotNumber": "Slot {{index}}",
+    "removeSlot": "Remove slot {{index}}",
+    "dateLabel": "Date",
+    "timeLabel": "Time",
+    "timePlaceholder": "e.g. 9:00 AM – 12:00 PM",
+    "taskLabel": "Role / Task",
+    "taskPlaceholder": "e.g. Helpline Intake",
+    "spotsLabel": "Spots",
+    "addAnotherSlot": "+ Add another slot",
+    "cancel": "Cancel",
+    "submit": "Create Sheet"
+  },
+  "signupModal": {
+    "editTitle": "Edit Signup",
+    "createTitle": "Sign Up for Shift",
+    "errorMissingMemberName": "Please enter a member name.",
+    "memberNameLabel": "Member name",
+    "memberNameReadOnlyHint": "Members can sign up or edit under their own name. Officers and Call Intake can edit or assign another member.",
+    "notesLabel": "Notes (optional)",
+    "notesPlaceholder": "Availability details or shift notes",
+    "cancel": "Cancel",
+    "saveChanges": "Save Changes",
+    "confirmSignup": "Confirm Signup"
+  },
+  "placeholders": {
+    "comingSoon": "Coming Soon",
+    "badge": "Placeholder",
+    "calendar": {
+      "pageTitle": "Calendar Events | Society of Saint Vincent de Paul - Mother Theresa Conference | Members Page",
+      "heading": "Calendar Events",
+      "description": "Blank placeholder — calendar functionality will be added later."
+    },
+    "specialEvents": {
+      "pageTitle": "Special Events | Society of Saint Vincent de Paul - Mother Theresa Conference | Members Page",
+      "heading": "Special Events",
+      "description": "Blank placeholder — special event management will be added later."
+    },
+    "meetingMinutes": {
+      "pageTitle": "Meeting Minutes | Society of Saint Vincent de Paul - Mother Theresa Conference | Members Page",
+      "heading": "Meeting Minutes",
+      "description": "Blank placeholder — meeting minutes archive will be added later."
+    },
+    "documents": {
+      "pageTitle": "Documents | Society of Saint Vincent de Paul - Mother Theresa Conference | Members Page",
+      "heading": "Documents",
+      "description": "Blank placeholder — conference documents will be added later."
+    },
+    "trainings": {
+      "pageTitle": "Trainings | Society of Saint Vincent de Paul - Mother Theresa Conference | Members Page",
+      "heading": "Trainings",
+      "description": "Blank placeholder — member trainings will be added later."
+    }
+  }
+}
