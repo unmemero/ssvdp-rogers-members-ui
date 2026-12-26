@@ -85,6 +85,7 @@ body {
 }
 
 .quicklink-card {
+  position: relative;
   text-decoration: none;
   color: inherit;
   transition:
@@ -96,6 +97,32 @@ body {
 .quicklink-card:hover {
   border-color: var(--ssvp-blue);
   transform: translateY(-1px);
+}
+
+.quicklink-card-link {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+}
+
+.quicklink-card-link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.quicklink-card-link:focus-visible {
+  outline: none;
+}
+
+.quicklink-card:has(.quicklink-card-link:focus-visible) {
+  outline: 3px solid var(--ssvp-blue);
+  outline-offset: 2px;
+}
+
+.quicklink-card-actions {
+  position: relative;
+  z-index: 1;
 }
 
 @media (prefers-reduced-motion: reduce) {

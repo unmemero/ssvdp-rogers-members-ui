@@ -86,15 +86,16 @@
     "statusCreated": "Added quick link \"{{title}}\".",
     "statusUpdated": "Updated quick link \"{{title}}\".",
     "statusDeleted": "Deleted quick link \"{{title}}\".",
-    "badgeExternal": "External ↗",
-    "badgePortal": "Portal",
     "opensInNewTab": "(opens in new tab)"
   },
   "quickLinkModal": {
     "createTitle": "Add Quick Link",
     "editTitle": "Edit Quick Link",
-    "titleLabel": "Title",
+    "titleLabel": "Title (English)",
     "titlePlaceholder": "e.g. ServWare Case Management",
+    "titleEsLabel": "Title (Spanish, optional)",
+    "titleEsPlaceholder": "e.g. ServWare Gestión de Casos",
+    "titleEsHint": "Shown when viewing the portal in Spanish. Falls back to English if blank.",
     "urlLabel": "URL",
     "urlPlaceholder": "https://servware.org or /schedule",
     "urlHint": "Use an https:// or http:// link, or an internal path starting with /.",
@@ -107,6 +108,7 @@
     "errors": {
       "missingTitle": "Please enter a title.",
       "titleTooLong": "Title must be 128 characters or fewer.",
+      "titleEsTooLong": "Spanish title must be 128 characters or fewer.",
       "invalidUrl": "Please enter a valid http(s) URL or an internal path starting with /.",
       "invalidSortOrder": "Sort order must be a whole number between 0 and 100.",
       "forbidden": "Only portal admins can manage quick links.",

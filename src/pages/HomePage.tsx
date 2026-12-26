@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import {
   Alert,
   Anchor,
-  Badge,
+  Box,
   Button,
   Card,
   Divider,
@@ -26,6 +26,7 @@ import {
   createQuickLink,
   deleteQuickLink,
   fetchQuickLinks,
+  getLocalizedQuickLinkTitle,
   updateQuickLink,
   type QuickLinkMutationInput,
 } from '../lib/api';
@@ -227,6 +228,7 @@ export function HomePage() {
             <SimpleGrid cols={{ base: 1, sm: 2, md: 3 }} spacing="md">
               {quickLinks.map((item) => {
                 const external = isExternalUrl(item.url);
+                const displayTitle = getLocalizedQuickLinkTitle(item, i18n.language);
 
                 return (
                   <Card
@@ -237,53 +239,42 @@ export function HomePage() {
                     className="quicklink-card"
                   >
                     <Stack gap="sm" justify="space-between" h="100%">
-                      <Group justify="space-between" align="flex-start" wrap="nowrap" gap="xs">
-                        {external ? (
-                          <Anchor
-                            component="a"
-                            href={item.url}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            underline="hover"
-                            style={{ flex: 1, minWidth: 0 }}
-                          >
-                            <Text fw={700} c={SSVP_COLORS.civicDenim}>
-                              {item.title}
-                            </Text>
-                            <Text size="xs" c="dimmed" mt={4} style={{ overflowWrap: 'anywhere' }}>
-                              {item.url}
-                            </Text>
-                            <span className="visually-hidden"> {t('home.opensInNewTab')}</span>
-                          </Anchor>
-                        ) : (
-                          <Anchor
-                            component={Link}
-                            to={item.url}
-                            underline="hover"
-                            style={{ flex: 1, minWidth: 0 }}
-                          >
-                            <Text fw={700} c={SSVP_COLORS.civicDenim}>
-                              {item.title}
-                            </Text>
-                            <Text size="xs" c="dimmed" mt={4} style={{ overflowWrap: 'anywhere' }}>
-                              {item.url}
-                            </Text>
-                          </Anchor>
-                        )}
-
-                        <Badge
-                          color={external ? 'secondhandCyan' : 'vincentianBlue'}
-                          variant="light"
-                          size="sm"
-                          style={{ flexShrink: 0 }}
+                      {external ? (
+                        <Anchor
+                          component="a"
+                          href={item.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          underline="never"
+                          className="quicklink-card-link"
                         >
-                          {external ? t('home.badgeExternal') : t('home.badgePortal')}
-                        </Badge>
-                      </Group>
+                          <Text fw={700} c={SSVP_COLORS.civicDenim}>
+                            {displayTitle}
+                          </Text>
+                          <Text size="xs" c="dimmed" mt={4} style={{ overflowWrap: 'anywhere' }}>
+                            {item.url}
+                          </Text>
+                          <span className="visually-hidden"> {t('home.opensInNewTab')}</span>
+                        </Anchor>
+                      ) : (
+                        <Anchor
+                          component={Link}
+                          to={item.url}
+                          underline="never"
+                          className="quicklink-card-link"
+                        >
+                          <Text fw={700} c={SSVP_COLORS.civicDenim}>
+                            {displayTitle}
+                          </Text>
+                          <Text size="xs" c="dimmed" mt={4} style={{ overflowWrap: 'anywhere' }}>
+                            {item.url}
+                          </Text>
+                        </Anchor>
+                      )}
 
                       {canManage ? (
-                        <>
-                          <Divider />
+                        <Box className="quicklink-card-actions">
+                          <Divider mb="sm" />
                           <Group justify="space-between" align="center" gap="xs" wrap="wrap">
                             <Text size="xs" c="dimmed">
                               {t('home.sortOrderLabel', { order: item.sortOrder })}
@@ -293,7 +284,7 @@ export function HomePage() {
                                 type="button"
                                 size="xs"
                                 variant="default"
-                                aria-label={t('home.editAriaLabel', { title: item.title })}
+                                aria-label={t('home.editAriaLabel', { title: displayTitle })}
                                 onClick={() =>
                                   setDialogTarget({ mode: 'edit', quickLink: item })
                                 }
@@ -305,7 +296,7 @@ export function HomePage() {
                                 size="xs"
                                 variant="light"
                                 color="cardinalRed"
-                                aria-label={t('home.deleteAriaLabel', { title: item.title })}
+                                aria-label={t('home.deleteAriaLabel', { title: displayTitle })}
                                 onClick={() => {
                                   setDeleteError('');
                                   setDeleteTarget(item);
@@ -315,7 +306,7 @@ export function HomePage() {
                               </Button>
                             </Group>
                           </Group>
-                        </>
+                        </Box>
                       ) : null}
                     </Stack>
                   </Card>
@@ -352,7 +343,7 @@ export function HomePage() {
 
           <Text size="sm">
             {t('deleteQuickLinkModal.message', {
-              title: deleteTarget?.title ?? '',
+              title: deleteTarget ? getLocalizedQuickLinkTitle(deleteTarget, i18n.language) : '',
             })}
           </Text>
 

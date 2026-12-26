@@ -5,6 +5,7 @@ import {
   deleteQuickLink,
   fetchCurrentMember,
   fetchQuickLinks,
+  getLocalizedQuickLinkTitle,
   isSafeQuickLinkUrl,
   requestEmailOtp,
   resolveApiBaseUrl,
@@ -234,11 +235,24 @@ describe('quick links API helpers', () => {
   const sampleLink = {
     id: 'ql_abc123def456',
     title: 'ServWare',
+    titleEs: 'ServWare Gestión',
     url: 'https://servware.org',
     sortOrder: 1,
     createdAt: '2026-12-26T12:00:00.000Z',
     updatedAt: '2026-12-26T12:00:00.000Z',
   };
+
+  it('selects Spanish title when language is Spanish and falls back to English', () => {
+    expect(getLocalizedQuickLinkTitle(sampleLink, 'en')).toBe('ServWare');
+    expect(getLocalizedQuickLinkTitle(sampleLink, 'es')).toBe('ServWare Gestión');
+    expect(getLocalizedQuickLinkTitle(sampleLink, 'es-MX')).toBe('ServWare Gestión');
+    expect(getLocalizedQuickLinkTitle({ title: 'ServWare', titleEs: null }, 'es')).toBe(
+      'ServWare',
+    );
+    expect(getLocalizedQuickLinkTitle({ title: 'ServWare', titleEs: '   ' }, 'es')).toBe(
+      'ServWare',
+    );
+  });
 
   it('validates safe quick link URLs', () => {
     expect(isSafeQuickLinkUrl('https://servware.org')).toBe(true);

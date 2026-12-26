@@ -38,6 +38,7 @@ export interface AuthUser {
 export interface QuickLink {
   id: string;
   title: string;
+  titleEs: string | null;
   url: string;
   sortOrder: number;
   createdAt: string;

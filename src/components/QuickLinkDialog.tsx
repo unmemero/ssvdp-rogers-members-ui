@@ -38,6 +38,7 @@ export function QuickLinkDialog({
 }: QuickLinkDialogProps) {
   const { t } = useTranslation();
   const [title, setTitle] = useState('');
+  const [titleEs, setTitleEs] = useState('');
   const [url, setUrl] = useState('');
   const [sortOrder, setSortOrder] = useState<string | number>(0);
   const [errorMessage, setErrorMessage] = useState('');
@@ -47,10 +48,12 @@ export function QuickLinkDialog({
     if (target) {
       if (target.mode === 'edit') {
         setTitle(target.quickLink.title);
+        setTitleEs(target.quickLink.titleEs ?? '');
         setUrl(target.quickLink.url);
         setSortOrder(target.quickLink.sortOrder);
       } else {
         setTitle('');
+        setTitleEs('');
         setUrl('');
         setSortOrder(0);
       }
@@ -70,6 +73,12 @@ export function QuickLinkDialog({
     }
     if (trimmedTitle.length > MAX_TITLE_LENGTH) {
       setErrorMessage(t('quickLinkModal.errors.titleTooLong'));
+      return;
+    }
+
+    const trimmedTitleEs = titleEs.trim();
+    if (trimmedTitleEs.length > MAX_TITLE_LENGTH) {
+      setErrorMessage(t('quickLinkModal.errors.titleEsTooLong'));
       return;
     }
 
@@ -100,6 +109,7 @@ export function QuickLinkDialog({
     try {
       await onSubmit({
         title: trimmedTitle,
+        titleEs: trimmedTitleEs || null,
         url: trimmedUrl,
         sortOrder: parsedOrder,
       });
@@ -157,6 +167,17 @@ export function QuickLinkDialog({
             disabled={isSaving}
             value={title}
             onChange={(event) => setTitle(event.currentTarget.value)}
+          />
+
+          <TextInput
+            label={t('quickLinkModal.titleEsLabel')}
+            description={t('quickLinkModal.titleEsHint')}
+            name="quickLinkTitleEs"
+            placeholder={t('quickLinkModal.titleEsPlaceholder')}
+            maxLength={MAX_TITLE_LENGTH}
+            disabled={isSaving}
+            value={titleEs}
+            onChange={(event) => setTitleEs(event.currentTarget.value)}
           />
 
           <TextInput

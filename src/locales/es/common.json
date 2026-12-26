@@ -86,15 +86,16 @@
     "statusCreated": "Se agregó el enlace rápido \"{{title}}\".",
     "statusUpdated": "Se actualizó el enlace rápido \"{{title}}\".",
     "statusDeleted": "Se eliminó el enlace rápido \"{{title}}\".",
-    "badgeExternal": "Externo ↗",
-    "badgePortal": "Portal",
     "opensInNewTab": "(se abre en una nueva pestaña)"
   },
   "quickLinkModal": {
     "createTitle": "Agregar Enlace Rápido",
     "editTitle": "Editar Enlace Rápido",
-    "titleLabel": "Título",
-    "titlePlaceholder": "ej. ServWare Gestión de Casos",
+    "titleLabel": "Título (Inglés)",
+    "titlePlaceholder": "ej. ServWare Case Management",
+    "titleEsLabel": "Título (Español, opcional)",
+    "titleEsPlaceholder": "ej. ServWare Gestión de Casos",
+    "titleEsHint": "Se muestra cuando el portal está en español. Si se deja en blanco, se usa el título en inglés.",
     "urlLabel": "URL",
     "urlPlaceholder": "https://servware.org o /schedule",
     "urlHint": "Use un enlace https:// o http://, o una ruta interna que comience con /.",
@@ -107,6 +108,7 @@
     "errors": {
       "missingTitle": "Por favor ingrese un título.",
       "titleTooLong": "El título debe tener 128 caracteres o menos.",
+      "titleEsTooLong": "El título en español debe tener 128 caracteres o menos.",
       "invalidUrl": "Por favor ingrese una URL http(s) válida o una ruta interna que comience con /.",
       "invalidSortOrder": "El orden debe ser un número entero entre 0 y 100.",
       "forbidden": "Solo los administradores del portal pueden gestionar enlaces rápidos.",

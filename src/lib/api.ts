@@ -157,13 +157,23 @@ function parseQuickLink(payload: unknown): QuickLink {
     throw new ApiError(502, 'Incomplete quick link payload.');
   }
 
+  if (payload.titleEs !== undefined && payload.titleEs !== null && typeof payload.titleEs !== 'string') {
+    throw new ApiError(502, 'Invalid Spanish title in quick link payload.');
+  }
+
   if (!isSafeQuickLinkUrl(payload.url)) {
     throw new ApiError(502, 'Quick link payload contained an unsafe URL.');
   }
 
+  const normalizedTitleEs =
+    typeof payload.titleEs === 'string' && payload.titleEs.trim().length > 0
+      ? payload.titleEs.trim()
+      : null;
+
   return {
     id: payload.id,
     title: payload.title,
+    titleEs: normalizedTitleEs,
     url: payload.url,
     sortOrder: payload.sortOrder,
     createdAt: payload.createdAt,
@@ -171,8 +181,19 @@ function parseQuickLink(payload: unknown): QuickLink {
   };
 }
 
+export function getLocalizedQuickLinkTitle(
+  quickLink: Pick<QuickLink, 'title' | 'titleEs'>,
+  language: string,
+): string {
+  if (language.toLowerCase().startsWith('es') && quickLink.titleEs?.trim()) {
+    return quickLink.titleEs.trim();
+  }
+  return quickLink.title;
+}
+
 export interface QuickLinkMutationInput {
   title: string;
+  titleEs?: string | null;
   url: string;
   sortOrder?: number;
 }
