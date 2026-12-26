@@ -15,8 +15,8 @@ afterEach(() => {
 
 describe('resolveApiBaseUrl', () => {
   it('trims whitespace and trailing slashes from valid URLs', () => {
-    expect(resolveApiBaseUrl('  https://api.svdprogers.org///  ', false)).toBe(
-      'https://api.svdprogers.org',
+    expect(resolveApiBaseUrl('  https://api.society-svdp-rogers.org///  ', false)).toBe(
+      'https://api.society-svdp-rogers.org',
     );
     expect(resolveApiBaseUrl('http://localhost:8787/', true)).toBe(
       'http://localhost:8787',
@@ -91,7 +91,7 @@ describe('fetchCurrentMember', () => {
           user: {
             id: 'usr_123',
             memberId: 'mem_abc123def456',
-            email: 'member@svdprogers.org',
+            email: 'member@society-svdp-rogers.org',
             name: 'Maria Lopez',
             displayName: 'Maria Lopez',
             phone: null,
@@ -109,7 +109,7 @@ describe('fetchCurrentMember', () => {
     expect(result).toEqual({
       id: 'usr_123',
       memberId: 'mem_abc123def456',
-      email: 'member@svdprogers.org',
+      email: 'member@society-svdp-rogers.org',
       name: 'Maria Lopez',
       displayName: 'Maria Lopez',
       phone: null,
@@ -142,7 +142,7 @@ describe('fetchCurrentMember', () => {
           user: {
             id: 'usr_123',
             memberId: 'mem_abc123def456',
-            email: 'member@svdprogers.org',
+            email: 'member@society-svdp-rogers.org',
             name: 'Maria Lopez',
             displayName: 'Maria Lopez',
             phone: null,
