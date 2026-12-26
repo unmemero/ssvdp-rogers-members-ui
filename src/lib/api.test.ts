@@ -1,10 +1,15 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import {
   ApiError,
+  createQuickLink,
+  deleteQuickLink,
   fetchCurrentMember,
+  fetchQuickLinks,
+  isSafeQuickLinkUrl,
   requestEmailOtp,
   resolveApiBaseUrl,
   sanitizeRedirectPath,
+  updateQuickLink,
   verifyEmailOtp,
 } from './api';
 
@@ -221,6 +226,117 @@ describe('OTP endpoints', () => {
     });
     await expect(verifyEmailOtp('user@example.org', '123456')).rejects.toMatchObject({
       status: 403,
+    });
+  });
+});
+
+describe('quick links API helpers', () => {
+  const sampleLink = {
+    id: 'ql_abc123def456',
+    title: 'ServWare',
+    url: 'https://servware.org',
+    sortOrder: 1,
+    createdAt: '2026-12-26T12:00:00.000Z',
+    updatedAt: '2026-12-26T12:00:00.000Z',
+  };
+
+  it('validates safe quick link URLs', () => {
+    expect(isSafeQuickLinkUrl('https://servware.org')).toBe(true);
+    expect(isSafeQuickLinkUrl('http://localhost:5173/schedule')).toBe(true);
+    expect(isSafeQuickLinkUrl('/schedule')).toBe(true);
+    expect(isSafeQuickLinkUrl('javascript:alert(1)')).toBe(false);
+    expect(isSafeQuickLinkUrl('data:text/html,hi')).toBe(false);
+    expect(isSafeQuickLinkUrl('//evil.example')).toBe(false);
+    expect(isSafeQuickLinkUrl('/\\evil')).toBe(false);
+    expect(isSafeQuickLinkUrl('https://user:pass@example.com')).toBe(false);
+    expect(isSafeQuickLinkUrl('https://example.com/a b')).toBe(false);
+    expect(isSafeQuickLinkUrl('')).toBe(false);
+  });
+
+  it('fetches quick links and rejects unsafe URLs in payloads', async () => {
+    const fetchMock = vi
+      .fn()
+      .mockResolvedValueOnce(
+        new Response(JSON.stringify({ quickLinks: [sampleLink] }), {
+          status: 200,
+          headers: { 'Content-Type': 'application/json' },
+        }),
+      )
+      .mockResolvedValueOnce(
+        new Response(
+          JSON.stringify({
+            quickLinks: [{ ...sampleLink, url: 'javascript:alert(1)' }],
+          }),
+          { status: 200, headers: { 'Content-Type': 'application/json' } },
+        ),
+      );
+    vi.stubGlobal('fetch', fetchMock);
+    vi.stubEnv('VITE_API_URL', 'http://localhost:8787');
+
+    const links = await fetchQuickLinks();
+    expect(links).toEqual([sampleLink]);
+    expect(fetchMock).toHaveBeenCalledWith(
+      'http://localhost:8787/api/quicklinks',
+      expect.objectContaining({ method: 'GET', credentials: 'include' }),
+    );
+
+    await expect(fetchQuickLinks()).rejects.toBeInstanceOf(ApiError);
+  });
+
+  it('supports create, update, and delete and parses { error } responses', async () => {
+    const fetchMock = vi
+      .fn()
+      .mockResolvedValueOnce(
+        new Response(JSON.stringify({ quickLink: sampleLink }), { status: 201 }),
+      )
+      .mockResolvedValueOnce(
+        new Response(
+          JSON.stringify({ quickLink: { ...sampleLink, title: 'Updated' } }),
+          { status: 200 },
+        ),
+      )
+      .mockResolvedValueOnce(
+        new Response(JSON.stringify({ deleted: true, id: sampleLink.id }), {
+          status: 200,
+        }),
+      )
+      .mockResolvedValueOnce(
+        new Response(JSON.stringify({ error: 'Forbidden' }), { status: 403 }),
+      )
+      .mockResolvedValueOnce(
+        new Response(JSON.stringify({ error: 'Quick link not found' }), {
+          status: 404,
+        }),
+      );
+    vi.stubGlobal('fetch', fetchMock);
+    vi.stubEnv('VITE_API_URL', 'http://localhost:8787');
+
+    const created = await createQuickLink({
+      title: 'ServWare',
+      url: 'https://servware.org',
+      sortOrder: 1,
+    });
+    expect(created).toEqual(sampleLink);
+
+    const updated = await updateQuickLink(sampleLink.id, {
+      title: 'Updated',
+      url: 'https://servware.org',
+      sortOrder: 1,
+    });
+    expect(updated.title).toBe('Updated');
+
+    await deleteQuickLink(sampleLink.id);
+
+    await expect(
+      createQuickLink({ title: 'Blocked', url: '/schedule', sortOrder: 0 }),
+    ).rejects.toMatchObject({
+      status: 403,
+      message: 'Forbidden',
+    });
+
+    await expect(deleteQuickLink(sampleLink.id)).rejects.toMatchObject({
+      status: 404,
+      message: 'Quick link not found',
     });
   });
 });

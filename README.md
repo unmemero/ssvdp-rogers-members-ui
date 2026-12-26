@@ -39,18 +39,12 @@ All portal routes require an active session verified by `GET /api/me` on `ssvdp-
   - Any member can sign up and edit/remove their own signup.
   - Officers (`president`, `vice-president`, `treasurer`, `secretary`) and `call-intake` can edit/remove or add signups for other members.
 
-## Configuring Home Quick Links
+## Home Quick Links
 
-Edit `src/data/quicklinks.json` to add, remove, or reorder quick links shown on the Home page. Each entry requires `title` and `url`:
+Home quick links are stored in Cloudflare D1 and served by `ssvdp-rogers-api`:
 
-```json
-[
-  {
-    "title": "ServWare Login",
-    "url": "https://servware.org"
-  }
-]
-```
+- **All active members:** View and open links (`GET /api/quicklinks`).
+- **`portal-admin`:** Add, edit (title, URL, sort order), and delete links directly from the Home page (`POST /api/quicklinks`, `PUT /api/quicklinks/:id`, `DELETE /api/quicklinks/:id`).
 
 ## Branding & Theme
 

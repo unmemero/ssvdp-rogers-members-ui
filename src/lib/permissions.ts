@@ -31,6 +31,13 @@ export function isOfficer(roles: readonly Role[]): boolean {
 }
 
 /**
+ * Only portal admins can create, edit, or delete Home quick links.
+ */
+export function canManageQuickLinks(roles: readonly Role[]): boolean {
+  return roles.includes('portal-admin');
+}
+
+/**
  * Only the conference treasurer can create new signup sheets.
  */
 export function canCreateSignupSheet(roles: readonly Role[]): boolean {

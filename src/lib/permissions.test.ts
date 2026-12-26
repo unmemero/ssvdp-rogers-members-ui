@@ -3,6 +3,7 @@ import {
   canCreateSignupSheet,
   canEditOthersSignup,
   canEditSignup,
+  canManageQuickLinks,
   getHighestRole,
   isOfficer,
   ROLE_PRIORITY,
@@ -23,6 +24,15 @@ describe('Schedule RBAC permissions', () => {
 
     expect(canCreateSignupSheet(['member', 'president', 'portal-admin'])).toBe(false);
     expect(canCreateSignupSheet(['member', 'treasurer'])).toBe(true);
+  });
+
+  it('allows only portal-admin to manage quick links', () => {
+    for (const role of ALL_ROLES) {
+      expect(canManageQuickLinks([role])).toBe(role === 'portal-admin');
+    }
+
+    expect(canManageQuickLinks(['member', 'president', 'treasurer'])).toBe(false);
+    expect(canManageQuickLinks(['member', 'portal-admin'])).toBe(true);
   });
 
   it('allows officers and call-intake to edit others signups', () => {

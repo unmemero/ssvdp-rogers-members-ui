@@ -1,7 +1,8 @@
-import { ALL_ROLES, type AuthUser, type Role } from '../types/portal';
+import { ALL_ROLES, type AuthUser, type QuickLink, type Role } from '../types/portal';
 
 const DEFAULT_DEV_API_URL = 'http://localhost:8787';
 const HTTP_URL_PATTERN = /^https?:\/\//i;
+const WHITESPACE_PATTERN = /\s/;
 
 export class ApiError extends Error {
   readonly status: number;
@@ -103,14 +104,90 @@ async function readJsonSafe(response: Response): Promise<unknown> {
   }
 }
 
+function hasControlChars(value: string): boolean {
+  for (let i = 0; i < value.length; i += 1) {
+    const code = value.charCodeAt(i);
+    if (code < 0x20 || code === 0x7f) {
+      return true;
+    }
+  }
+  return false;
+}
+
+export function isSafeQuickLinkUrl(url: string): boolean {
+  const trimmed = url.trim();
+  if (!trimmed || trimmed.length > 2048) {
+    return false;
+  }
+  if (hasControlChars(trimmed) || WHITESPACE_PATTERN.test(trimmed)) {
+    return false;
+  }
+
+  if (trimmed.startsWith('/')) {
+    return !trimmed.startsWith('//') && !trimmed.includes('\\');
+  }
+
+  let parsed: URL;
+  try {
+    parsed = new URL(trimmed);
+  } catch {
+    return false;
+  }
+
+  if (parsed.protocol !== 'https:' && parsed.protocol !== 'http:') {
+    return false;
+  }
+  return !parsed.username && !parsed.password;
+}
+
+function parseQuickLink(payload: unknown): QuickLink {
+  if (!isRecord(payload)) {
+    throw new ApiError(502, 'Invalid quick link payload.');
+  }
+
+  if (
+    typeof payload.id !== 'string' ||
+    typeof payload.title !== 'string' ||
+    typeof payload.url !== 'string' ||
+    typeof payload.sortOrder !== 'number' ||
+    !Number.isInteger(payload.sortOrder) ||
+    typeof payload.createdAt !== 'string' ||
+    typeof payload.updatedAt !== 'string'
+  ) {
+    throw new ApiError(502, 'Incomplete quick link payload.');
+  }
+
+  if (!isSafeQuickLinkUrl(payload.url)) {
+    throw new ApiError(502, 'Quick link payload contained an unsafe URL.');
+  }
+
+  return {
+    id: payload.id,
+    title: payload.title,
+    url: payload.url,
+    sortOrder: payload.sortOrder,
+    createdAt: payload.createdAt,
+    updatedAt: payload.updatedAt,
+  };
+}
+
+export interface QuickLinkMutationInput {
+  title: string;
+  url: string;
+  sortOrder?: number;
+}
+
 async function toApiError(response: Response, fallbackMessage: string): Promise<ApiError> {
   const body = await readJsonSafe(response);
   if (isRecord(body)) {
-    const message = typeof body.message === 'string' && body.message.trim()
-      ? body.message
-      : fallbackMessage;
+    const rawMessage =
+      typeof body.message === 'string' && body.message.trim()
+        ? body.message
+        : typeof body.error === 'string' && body.error.trim()
+          ? body.error
+          : fallbackMessage;
     const code = typeof body.code === 'string' ? body.code : undefined;
-    return new ApiError(response.status, message, code);
+    return new ApiError(response.status, rawMessage, code);
   }
   return new ApiError(response.status, fallbackMessage);
 }
@@ -225,5 +302,94 @@ export async function signOutRequest(): Promise<void> {
 
   if (!response.ok) {
     throw await toApiError(response, 'Could not sign out.');
+  }
+}
+
+export async function fetchQuickLinks(signal?: AbortSignal): Promise<QuickLink[]> {
+  const apiBase = getApiBaseUrl();
+  const response = await fetch(`${apiBase}/api/quicklinks`, {
+    method: 'GET',
+    credentials: 'include',
+    headers: {
+      Accept: 'application/json',
+    },
+    signal,
+  });
+
+  if (!response.ok) {
+    throw await toApiError(response, 'Failed to load quick links.');
+  }
+
+  const body = await readJsonSafe(response);
+  if (!isRecord(body) || !Array.isArray(body.quickLinks)) {
+    throw new ApiError(502, 'Invalid /api/quicklinks response payload.');
+  }
+
+  return body.quickLinks.map((item) => parseQuickLink(item));
+}
+
+export async function createQuickLink(input: QuickLinkMutationInput): Promise<QuickLink> {
+  const apiBase = getApiBaseUrl();
+  const response = await fetch(`${apiBase}/api/quicklinks`, {
+    method: 'POST',
+    credentials: 'include',
+    headers: {
+      'Content-Type': 'application/json',
+      Accept: 'application/json',
+    },
+    body: JSON.stringify(input),
+  });
+
+  if (!response.ok) {
+    throw await toApiError(response, 'Failed to create quick link.');
+  }
+
+  const body = await readJsonSafe(response);
+  if (!isRecord(body)) {
+    throw new ApiError(502, 'Invalid create quick link response.');
+  }
+
+  return parseQuickLink(body.quickLink);
+}
+
+export async function updateQuickLink(
+  id: string,
+  input: QuickLinkMutationInput,
+): Promise<QuickLink> {
+  const apiBase = getApiBaseUrl();
+  const response = await fetch(`${apiBase}/api/quicklinks/${encodeURIComponent(id)}`, {
+    method: 'PUT',
+    credentials: 'include',
+    headers: {
+      'Content-Type': 'application/json',
+      Accept: 'application/json',
+    },
+    body: JSON.stringify(input),
+  });
+
+  if (!response.ok) {
+    throw await toApiError(response, 'Failed to update quick link.');
+  }
+
+  const body = await readJsonSafe(response);
+  if (!isRecord(body)) {
+    throw new ApiError(502, 'Invalid update quick link response.');
+  }
+
+  return parseQuickLink(body.quickLink);
+}
+
+export async function deleteQuickLink(id: string): Promise<void> {
+  const apiBase = getApiBaseUrl();
+  const response = await fetch(`${apiBase}/api/quicklinks/${encodeURIComponent(id)}`, {
+    method: 'DELETE',
+    credentials: 'include',
+    headers: {
+      Accept: 'application/json',
+    },
+  });
+
+  if (!response.ok) {
+    throw await toApiError(response, 'Failed to delete quick link.');
   }
 }

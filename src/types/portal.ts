@@ -36,8 +36,12 @@ export interface AuthUser {
 }
 
 export interface QuickLink {
+  id: string;
   title: string;
   url: string;
+  sortOrder: number;
+  createdAt: string;
+  updatedAt: string;
 }
 
 export interface SignupEntry {
