@@ -3,7 +3,9 @@ import {
   canCreateSignupSheet,
   canEditOthersSignup,
   canEditSignup,
+  getHighestRole,
   isOfficer,
+  ROLE_PRIORITY,
 } from './permissions';
 import { ALL_ROLES, OFFICER_ROLES, type Role } from '../types/portal';
 
@@ -55,5 +57,24 @@ describe('Schedule RBAC permissions', () => {
     expect(canEditSignup(['treasurer'], 'user-1', 'user-2')).toBe(true);
     expect(canEditSignup(['secretary'], 'user-1', 'user-2')).toBe(true);
     expect(canEditSignup(['member', 'call-intake'], 'user-1', 'user-2')).toBe(true);
+  });
+
+  it('orders all roles in ROLE_PRIORITY and selects the highest-ranking role', () => {
+    expect([...ROLE_PRIORITY].sort()).toEqual([...ALL_ROLES].sort());
+
+    for (let i = 0; i < ROLE_PRIORITY.length - 1; i++) {
+      const higher = ROLE_PRIORITY[i];
+      const lower = ROLE_PRIORITY[i + 1];
+      expect(getHighestRole([lower, higher])).toBe(higher);
+      expect(getHighestRole([higher, lower])).toBe(higher);
+    }
+
+    for (const role of ALL_ROLES) {
+      expect(getHighestRole([role])).toBe(role);
+    }
+
+    expect(getHighestRole(['member', 'secretary', 'president'])).toBe('president');
+    expect(getHighestRole(['member', 'treasurer', 'portal-admin'])).toBe('portal-admin');
+    expect(getHighestRole([])).toBe('member');
   });
 });

@@ -1,21 +1,43 @@
 # SVdP Rogers — Member Portal
 
-React + TypeScript + Vite + **Mantine UI** frontend husk for the Society of Saint Vincent de Paul Rogers Conference member portal, styled with the SSVP USA + SSVP Los Angeles 2026 brand palette in `src/theme.ts`.
+React + TypeScript + Vite + **Mantine UI** frontend for the Society of Saint Vincent de Paul Mother Theresa Conference member portal, styled with the SSVP USA + SSVP Los Angeles 2026 brand palette in `src/theme.ts`.
 
-> **Current status:** Local UI husk only — all data lives in browser memory and local JSON/mock files with **zero backend/API calls**. Authentication and persistence will be wired to `ssvdp-rogers-api` later.
+Authentication is wired to `ssvdp-rogers-api` using Better Auth `HttpOnly` session cookies (Google OAuth and Email 6-digit OTP). Schedule sheets and other sections are still local UI placeholders until their backend endpoints are added.
 
 ## Local Development
 
-```bash
-npm install
-npm run dev
-```
+1. Start the backend API in `../ssvdp-rogers-api` (`http://localhost:8787`). See `../ssvdp-rogers-api/README.md` for local D1 and `.dev.vars` setup.
+2. Copy `.env.example` to `.env` if you have not already done so, and verify `VITE_API_URL` (defaults to `http://localhost:8787` in local dev):
+
+   ```dotenv
+   VITE_API_URL=http://localhost:8787
+   ```
+
+   > Only public, non-secret configuration belongs in Vite `VITE_*` variables.
+
+3. Install dependencies and start the Vite dev server (`http://localhost:5173`):
+
+   ```bash
+   npm install
+   npm run dev
+   ```
 
 Other useful commands:
 
 - `npm run typecheck` — Run TypeScript type checking (`tsc --noEmit`)
-- `npm test` — Run unit tests (RBAC permission rules)
+- `npm test` — Run unit tests (RBAC permissions, EN/ES translation parity, and API client helpers)
 - `npm run build` — Type-check and build production assets to `dist/`
+
+## Authentication & Roles
+
+All portal routes require an active session verified by `GET /api/me` on `ssvdp-rogers-api` (cookies sent via `credentials: 'include'`).
+
+- **Google OAuth:** Redirects through Better Auth (`POST /api/auth/sign-in/social`) and returns to the portal (or `/login?error=...` on cancellation/rejection).
+- **Email OTP:** Two-step 6-digit code flow (`POST /api/auth/email-otp/send-verification-otp` and `POST /api/auth/sign-in/email-otp`). When `LOCAL_TEST=true` on the API, the OTP code is printed to the API console instead of sent via Resend.
+- **Conference roles** come from the active `members` record returned by `/api/me`:
+  - Only `treasurer` can create new signup sheets.
+  - Any member can sign up and edit/remove their own signup.
+  - Officers (`president`, `vice-president`, `treasurer`, `secretary`) and `call-intake` can edit/remove or add signups for other members.
 
 ## Configuring Home Quick Links
 
@@ -38,19 +60,9 @@ Colors and typography live centrally in `src/theme.ts` (`createTheme` + `SSVP_CO
 - **CTAs:** Call-to-Aid Orange (`#DD6628`, darkened to `#B84E17` for accessible white-text buttons)
 - **Accents:** Trailhead Green (`#365C4C`), Secondhand Cyan (`#0F878A`), Cardinal Red (`#8E2929`), Blooming Iris (`#5A2A85`)
 
-## Testing Roles Locally (Role Preview Bar)
-
-Because there is no backend authentication yet, a **Local Role Preview Bar** appears directly beneath the site header. Use it to:
-
-1. Switch the active mock member (`Maria Lopez`, `John Smith`, or `Elena Garcia`) to test owning vs. non-owning signups.
-2. Toggle any combination of the 7 conference roles (`member`, `president`, `vice-president`, `treasurer`, `secretary`, `call-intake`, `portal-admin`) to verify Schedule permissions live:
-   - Only `treasurer` can create new signup sheets.
-   - Any member can sign up and edit/remove their own signup.
-   - Officers (`president`, `vice-president`, `treasurer`, `secretary`) and `call-intake` can edit/remove or add signups for other members.
-
 ## Translations (`EN` / `ES`)
 
-Static UI chrome (navigation, buttons, form labels, role names, validation messages, and placeholders) is managed via `i18next` and `react-i18next`:
+Static UI chrome (navigation, sign-in flow, buttons, form labels, role names, validation messages, and placeholders) is managed via `i18next` and `react-i18next`:
 
 - Locale dictionaries: `src/locales/en/common.json` and `src/locales/es/common.json`
 - i18n configuration & `<html lang>` sync: `src/i18n/index.ts` (persists preference in `localStorage`)

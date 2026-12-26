@@ -2,7 +2,7 @@
   "brand": {
     "title": "Society of Saint Vincent de Paul - Mother Theresa Conference",
     "subtitle": "Members Page",
-    "footer": "Society of Saint Vincent de Paul - Mother Theresa Conference — Members Page (Local UI Husk, no backend connected)",
+    "footer": "Society of Saint Vincent de Paul - Mother Theresa Conference — Members Page",
     "skipToMain": "Skip to main content",
     "drawerTitle": "Members Page Navigation",
     "toggleMenu": "Toggle navigation menu",
@@ -19,11 +19,44 @@
     "documents": "Documents",
     "trainings": "Trainings"
   },
-  "preview": {
-    "ariaLabel": "Local role preview controls",
-    "badge": "Local Husk Preview",
-    "memberLabel": "Member:",
-    "activeRolesLabel": "Active roles:"
+  "auth": {
+    "loginPageTitle": "Sign In | Society of Saint Vincent de Paul - Mother Theresa Conference | Members Page",
+    "heading": "Member Sign In",
+    "subtitle": "Sign in with your approved email address to access the Members Page.",
+    "continueWithGoogle": "Continue with Google",
+    "redirectingToGoogle": "Redirecting to Google…",
+    "orDivider": "or sign in with an email code",
+    "emailLabel": "Email address",
+    "emailPlaceholder": "name@example.org",
+    "sendCodeButton": "Send 6-Digit Code",
+    "sendingCode": "Sending code…",
+    "codeSentNotice": "If {{email}} is an active conference member, a 6-digit sign-in code has been sent. It expires in 10 minutes.",
+    "otpLabel": "6-digit verification code",
+    "otpPlaceholder": "123456",
+    "otpHint": "Enter the 6-digit code from your email.",
+    "verifyCodeButton": "Verify & Sign In",
+    "verifyingCode": "Verifying…",
+    "resendCode": "Resend code",
+    "changeEmail": "Use a different email",
+    "restrictedNotice": "Access is restricted to active Mother Theresa Conference members.",
+    "signOut": "Sign Out",
+    "signingOut": "Signing out…",
+    "signedInAsHeader": "Signed in as",
+    "checkingSession": "Checking your session…",
+    "connectionErrorTitle": "Unable to Reach the Server",
+    "connectionErrorMessage": "We could not verify your session because the conference API is unreachable. Check that the API is running and try again.",
+    "retryButton": "Retry",
+    "errors": {
+      "invalidEmail": "Please enter a valid email address.",
+      "invalidOtpFormat": "Please enter the 6-digit numeric code.",
+      "invalidOtp": "That code is invalid or expired. Please check it or request a new one.",
+      "forbidden": "Access is restricted to active conference members. Contact a conference officer if you need access.",
+      "rateLimited": "Too many attempts. Please wait a few minutes before trying again.",
+      "oauthCancelled": "Google sign-in was cancelled. You can try again or use an email code.",
+      "oauthFailed": "Google sign-in could not be completed. Please try again.",
+      "sessionCookieBlocked": "Sign-in succeeded, but your browser did not store the session cookie. Check cookie settings and try again.",
+      "generic": "Something went wrong. Please try again."
+    }
   },
   "roles": {
     "member": "Member",
@@ -37,7 +70,7 @@
   "home": {
     "pageTitle": "Home | Society of Saint Vincent de Paul - Mother Theresa Conference | Members Page",
     "heading": "Member Portal Home",
-    "signedInAs": "Signed in locally as {{name}} ({{roles}})",
+    "signedInAs": "Signed in as {{name}} ({{roles}})",
     "quickLinksHeading": "Quick Links",
     "quickLinksConfigHint": "Configured locally in {{file}} (title and URL).",
     "badgeExternal": "External ↗",

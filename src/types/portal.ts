@@ -24,20 +24,14 @@ export const OFFICER_ROLES: readonly Role[] = [
   'secretary',
 ] as const;
 
-export const ROLE_LABELS: Record<Role, string> = {
-  member: 'Member',
-  president: 'President',
-  'vice-president': 'Vice President',
-  treasurer: 'Treasurer',
-  secretary: 'Secretary',
-  'call-intake': 'Call Intake',
-  'portal-admin': 'Portal Admin',
-};
-
-export interface MockUser {
+export interface AuthUser {
   id: string;
-  name: string;
+  memberId: string;
   email: string;
+  name: string;
+  displayName: string;
+  phone: string | null;
+  image: string | null;
   roles: Role[];
 }
 

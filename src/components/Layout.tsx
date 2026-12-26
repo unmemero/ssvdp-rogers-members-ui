@@ -1,18 +1,17 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import {
+  Alert,
   Anchor,
   Badge,
   Box,
   Burger,
   Button,
-  Checkbox,
   Container,
+  Divider,
   Drawer,
   Flex,
   Group,
   NavLink as MantineNavLink,
-  Paper,
-  Select,
   Stack,
   Text,
 } from '@mantine/core';
@@ -23,15 +22,12 @@ import {
   NavLink as RouterNavLink,
   Outlet,
   useLocation,
+  useNavigate,
 } from 'react-router-dom';
-import { useMockAuth } from '../context/MockAuthContext';
-import {
-  normalizeLanguage,
-  SUPPORTED_LANGUAGES,
-  type SupportedLanguage,
-} from '../i18n';
+import { useAuth, useAuthenticatedUser } from '../context/AuthContext';
+import { getHighestRole } from '../lib/permissions';
 import { SSVP_COLORS } from '../theme';
-import { ALL_ROLES } from '../types/portal';
+import { LanguageToggle } from './LanguageToggle';
 
 const NAV_ITEMS = [
   { to: '/', labelKey: 'nav.home' },
@@ -44,21 +40,34 @@ const NAV_ITEMS = [
 ] as const;
 
 export function Layout() {
-  const { t, i18n } = useTranslation();
+  const { t } = useTranslation();
   const [drawerOpened, { toggle: toggleDrawer, close: closeDrawer }] =
     useDisclosure(false);
+  const [isSigningOut, setIsSigningOut] = useState(false);
+  const [signOutError, setSignOutError] = useState(false);
   const location = useLocation();
-  const { currentUser, activeRoles, availableUsers, selectUser, toggleRole } =
-    useMockAuth();
+  const navigate = useNavigate();
+  const { signOut } = useAuth();
+  const user = useAuthenticatedUser();
 
-  const currentLang = normalizeLanguage(i18n.language);
+  const displayName = user.displayName || user.name;
+  const highestRole = getHighestRole(user.roles);
 
   useEffect(() => {
     closeDrawer();
   }, [location.pathname, closeDrawer]);
 
-  const handleLanguageChange = (lng: SupportedLanguage) => {
-    void i18n.changeLanguage(lng);
+  const handleSignOut = async () => {
+    setSignOutError(false);
+    setIsSigningOut(true);
+    try {
+      await signOut();
+      navigate('/login', { replace: true });
+    } catch {
+      setSignOutError(true);
+    } finally {
+      setIsSigningOut(false);
+    }
   };
 
   return (
@@ -117,35 +126,47 @@ export function Layout() {
                   </Box>
                 </Anchor>
 
-                <Group gap="xs" wrap="nowrap" style={{ flexShrink: 0 }}>
-                  <Group
-                    role="group"
-                    aria-label={t('brand.languageSelectorLabel')}
-                    gap={4}
-                    wrap="nowrap"
-                  >
-                    {SUPPORTED_LANGUAGES.map((lng) => {
-                      const active = currentLang === lng;
-                      return (
-                        <Button
-                          key={lng}
-                          type="button"
+                <Group gap="sm" wrap="nowrap" style={{ flexShrink: 0 }}>
+                  <Group gap="xs" wrap="nowrap" visibleFrom="md">
+                    <Box ta="right">
+                      <Text size="xs" fw={700} c="white" lh={1.2}>
+                        {displayName}
+                      </Text>
+                      <Group gap={4} justify="flex-end" mt={2}>
+                        <Badge
                           size="xs"
-                          variant={active ? 'white' : 'outline'}
-                          color={active ? 'civicDenim' : 'gray'}
-                          aria-pressed={active}
-                          onClick={() => handleLanguageChange(lng)}
+                          variant="light"
+                          color="gray"
                           style={{
-                            color: active ? SSVP_COLORS.civicDenim : '#FFFFFF',
-                            borderColor: 'rgba(255, 255, 255, 0.7)',
-                            fontWeight: 700,
+                            backgroundColor: 'rgba(255, 255, 255, 0.18)',
+                            color: '#FFFFFF',
                           }}
                         >
-                          {lng.toUpperCase()}
-                        </Button>
-                      );
-                    })}
+                          {t(`roles.${highestRole}`)}
+                        </Badge>
+                      </Group>
+                    </Box>
+
+                    <Button
+                      type="button"
+                      size="xs"
+                      variant="outline"
+                      color="gray"
+                      loading={isSigningOut}
+                      onClick={() => {
+                        void handleSignOut();
+                      }}
+                      style={{
+                        color: '#FFFFFF',
+                        borderColor: 'rgba(255, 255, 255, 0.7)',
+                        fontWeight: 700,
+                      }}
+                    >
+                      {isSigningOut ? t('auth.signingOut') : t('auth.signOut')}
+                    </Button>
                   </Group>
+
+                  <LanguageToggle variant="onBrand" />
 
                   <Burger
                     opened={drawerOpened}
@@ -198,93 +219,63 @@ export function Layout() {
           size="xs"
           hiddenFrom="md"
         >
-          <Stack component="nav" aria-label={t('nav.mobilePrimaryLabel')} gap={4}>
-            {NAV_ITEMS.map((item) => (
-              <MantineNavLink
-                key={item.to}
-                component={RouterNavLink}
-                to={item.to}
-                end={item.to === '/'}
-                label={t(item.labelKey)}
-                color="vincentianBlue"
-                fw={600}
-              />
-            ))}
+          <Stack gap="md">
+            <Stack component="nav" aria-label={t('nav.mobilePrimaryLabel')} gap={4}>
+              {NAV_ITEMS.map((item) => (
+                <MantineNavLink
+                  key={item.to}
+                  component={RouterNavLink}
+                  to={item.to}
+                  end={item.to === '/'}
+                  label={t(item.labelKey)}
+                  color="vincentianBlue"
+                  fw={600}
+                />
+              ))}
+            </Stack>
+
+            <Divider />
+
+            <Stack gap="xs">
+              <Text size="xs" c="dimmed">
+                {t('auth.signedInAsHeader')}
+              </Text>
+              <Text size="sm" fw={700} c={SSVP_COLORS.civicDenim}>
+                {displayName}
+              </Text>
+              <Text size="xs" c="dimmed" style={{ overflowWrap: 'anywhere' }}>
+                {user.email}
+              </Text>
+              <Group gap={4} wrap="wrap">
+                <Badge size="xs" variant="light" color="vincentianBlue">
+                  {t(`roles.${highestRole}`)}
+                </Badge>
+              </Group>
+              <Button
+                type="button"
+                variant="outline"
+                color="cardinalRed"
+                size="sm"
+                fullWidth
+                mt="xs"
+                loading={isSigningOut}
+                onClick={() => {
+                  void handleSignOut();
+                }}
+              >
+                {isSigningOut ? t('auth.signingOut') : t('auth.signOut')}
+              </Button>
+            </Stack>
           </Stack>
         </Drawer>
 
-        <Box
-          component="aside"
-          aria-label={t('preview.ariaLabel')}
-          style={{
-            backgroundColor: '#EDF2F7',
-            borderBottom: `1px solid ${SSVP_COLORS.border}`,
-          }}
-          py="xs"
-        >
-          <Container size="lg">
-            <Paper bg="transparent" p={0}>
-              <Group gap="md" align="center" wrap="wrap">
-                <Badge color="civicDenim" variant="filled" size="sm">
-                  {t('preview.badge')}
-                </Badge>
-
-                <Group gap="xs" align="center">
-                  <Text
-                    component="label"
-                    htmlFor="preview-member-select"
-                    size="sm"
-                    fw={600}
-                    c={SSVP_COLORS.textDark}
-                  >
-                    {t('preview.memberLabel')}
-                  </Text>
-                  <Select
-                    id="preview-member-select"
-                    size="xs"
-                    w={170}
-                    allowDeselect={false}
-                    value={currentUser.id}
-                    onChange={(value) => {
-                      if (value) selectUser(value);
-                    }}
-                    data={availableUsers.map((user) => ({
-                      value: user.id,
-                      label: user.name,
-                    }))}
-                  />
-                </Group>
-
-                <Box component="fieldset" m={0} p={0} style={{ border: 0 }}>
-                  <Group gap="sm" align="center" wrap="wrap">
-                    <Text
-                      component="legend"
-                      size="sm"
-                      fw={600}
-                      c={SSVP_COLORS.textDark}
-                      mr="xs"
-                    >
-                      {t('preview.activeRolesLabel')}
-                    </Text>
-                    {ALL_ROLES.map((role) => (
-                      <Checkbox
-                        key={role}
-                        size="xs"
-                        color="vincentianBlue"
-                        label={t(`roles.${role}`)}
-                        checked={activeRoles.includes(role)}
-                        onChange={() => toggleRole(role)}
-                      />
-                    ))}
-                  </Group>
-                </Box>
-              </Group>
-            </Paper>
-          </Container>
-        </Box>
-
         <Box component="main" style={{ flex: 1, width: '100%' }}>
           <Container size="lg" py="xl">
+            {signOutError ? (
+              <Alert color="cardinalRed" variant="light" role="alert" mb="md">
+                {t('auth.errors.generic')}
+              </Alert>
+            ) : null}
             <Outlet />
           </Container>
         </Box>

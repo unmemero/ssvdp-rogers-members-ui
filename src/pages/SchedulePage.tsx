@@ -17,19 +17,21 @@ import {
   SignupDialog,
   type SignupDialogTarget,
 } from '../components/SignupDialog';
-import { useMockAuth } from '../context/MockAuthContext';
+import { useAuthenticatedUser } from '../context/AuthContext';
 import { INITIAL_SIGNUP_SHEETS } from '../data/mockSchedule';
 import {
   canCreateSignupSheet,
   canEditOthersSignup,
   canEditSignup,
+  getHighestRole,
 } from '../lib/permissions';
 import { SSVP_COLORS } from '../theme';
 import type { SignupSheet } from '../types/portal';
 
 export function SchedulePage() {
   const { t, i18n } = useTranslation();
-  const { currentUser, activeRoles } = useMockAuth();
+  const user = useAuthenticatedUser();
+  const displayName = user.displayName || user.name;
   const [sheets, setSheets] = useState<SignupSheet[]>(INITIAL_SIGNUP_SHEETS);
   const [selectedSheetId, setSelectedSheetId] = useState<string>(
     INITIAL_SIGNUP_SHEETS[0].id,
@@ -43,8 +45,8 @@ export function SchedulePage() {
     document.title = t('schedule.pageTitle');
   }, [t, i18n.language]);
 
-  const canCreateSheet = canCreateSignupSheet(activeRoles);
-  const canManageOthers = canEditOthersSignup(activeRoles);
+  const canCreateSheet = canCreateSignupSheet(user.roles);
+  const canManageOthers = canEditOthersSignup(user.roles);
 
   const selectedSheet = useMemo(
     () => sheets.find((sheet) => sheet.id === selectedSheetId) ?? sheets[0],
@@ -142,8 +144,8 @@ export function SchedulePage() {
     setStatusMessage(t('schedule.statusRemovedSignup', { name: memberName }));
   };
 
-  const roleList = activeRoles.map((r) => t(`roles.${r}`)).join(', ');
-  const creatorLabel = `${currentUser.name} (${roleList})`;
+  const highestRoleLabel = t(`roles.${getHighestRole(user.roles)}`);
+  const creatorLabel = `${displayName} (${highestRoleLabel})`;
 
   return (
     <Stack gap="lg">
@@ -173,7 +175,7 @@ export function SchedulePage() {
       </Group>
 
       <Alert color="vincentianBlue" variant="light">
-        <strong>{t('schedule.permissionsPrefix', { roles: roleList })}</strong>{' '}
+        <strong>{t('schedule.permissionsPrefix', { roles: highestRoleLabel })}</strong>{' '}
         {canCreateSheet
           ? t('schedule.canCreateSheet')
           : t('schedule.cannotCreateSheet')}{' '}
@@ -255,7 +257,7 @@ export function SchedulePage() {
                     const filledCount = slot.signups.length;
                     const isFull = filledCount >= slot.capacity;
                     const currentUserSignedUp = slot.signups.some(
-                      (entry) => entry.memberId === currentUser.id,
+                      (entry) => entry.memberId === user.memberId,
                     );
 
                     return (
@@ -293,8 +295,8 @@ export function SchedulePage() {
                             >
                               {slot.signups.map((entry) => {
                                 const allowedToEdit = canEditSignup(
-                                  activeRoles,
-                                  currentUser.id,
+                                  user.roles,
+                                  user.memberId,
                                   entry.memberId,
                                 );
 
@@ -393,8 +395,8 @@ export function SchedulePage() {
                                   setSignupDialogTarget({
                                     mode: 'create',
                                     slot,
-                                    defaultMemberId: currentUser.id,
-                                    defaultMemberName: currentUser.name,
+                                    defaultMemberId: user.memberId,
+                                    defaultMemberName: displayName,
                                   })
                                 }
                               >
@@ -416,7 +418,7 @@ export function SchedulePage() {
                                   setSignupDialogTarget({
                                     mode: 'create',
                                     slot,
-                                    defaultMemberId: currentUser.id,
+                                    defaultMemberId: user.memberId,
                                     defaultMemberName: '',
                                   })
                                 }

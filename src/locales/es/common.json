@@ -2,7 +2,7 @@
   "brand": {
     "title": "Sociedad de San Vicente de Paúl - Conferencia Mother Theresa",
     "subtitle": "Página de Miembros",
-    "footer": "Sociedad de San Vicente de Paúl - Conferencia Mother Theresa — Página de Miembros (prototipo local, sin servidor conectado)",
+    "footer": "Sociedad de San Vicente de Paúl - Conferencia Mother Theresa — Página de Miembros",
     "skipToMain": "Saltar al contenido principal",
     "drawerTitle": "Navegación de Página de Miembros",
     "toggleMenu": "Abrir o cerrar el menú de navegación",
@@ -19,11 +19,44 @@
     "documents": "Documentos",
     "trainings": "Capacitaciones"
   },
-  "preview": {
-    "ariaLabel": "Controles locales de vista previa de roles",
-    "badge": "Vista Previa Local",
-    "memberLabel": "Miembro:",
-    "activeRolesLabel": "Roles activos:"
+  "auth": {
+    "loginPageTitle": "Iniciar Sesión | Sociedad de San Vicente de Paúl - Conferencia Mother Theresa | Página de Miembros",
+    "heading": "Acceso de Miembros",
+    "subtitle": "Inicie sesión con su correo electrónico aprobado para acceder a la Página de Miembros.",
+    "continueWithGoogle": "Continuar con Google",
+    "redirectingToGoogle": "Redirigiendo a Google…",
+    "orDivider": "o inicie sesión con un código por correo",
+    "emailLabel": "Correo electrónico",
+    "emailPlaceholder": "nombre@ejemplo.org",
+    "sendCodeButton": "Enviar código de 6 dígitos",
+    "sendingCode": "Enviando código…",
+    "codeSentNotice": "Si {{email}} pertenece a un miembro activo de la conferencia, se ha enviado un código de 6 dígitos. Vence en 10 minutos.",
+    "otpLabel": "Código de verificación de 6 dígitos",
+    "otpPlaceholder": "123456",
+    "otpHint": "Ingrese el código de 6 dígitos que recibió por correo.",
+    "verifyCodeButton": "Verificar e iniciar sesión",
+    "verifyingCode": "Verificando…",
+    "resendCode": "Reenviar código",
+    "changeEmail": "Usar otro correo",
+    "restrictedNotice": "El acceso está restringido a los miembros activos de la Conferencia Mother Theresa.",
+    "signOut": "Cerrar sesión",
+    "signingOut": "Cerrando sesión…",
+    "signedInAsHeader": "Sesión iniciada como",
+    "checkingSession": "Verificando su sesión…",
+    "connectionErrorTitle": "No se pudo conectar con el servidor",
+    "connectionErrorMessage": "No pudimos verificar su sesión porque el servidor de la conferencia no responde. Verifique que esté en ejecución e intente nuevamente.",
+    "retryButton": "Reintentar",
+    "errors": {
+      "invalidEmail": "Por favor ingrese un correo electrónico válido.",
+      "invalidOtpFormat": "Por favor ingrese el código numérico de 6 dígitos.",
+      "invalidOtp": "Ese código no es válido o ha expirado. Revíselo o solicite uno nuevo.",
+      "forbidden": "El acceso está restringido a miembros activos de la conferencia. Comuníquese con la directiva si necesita acceso.",
+      "rateLimited": "Demasiados intentos. Por favor espere unos minutos antes de intentar de nuevo.",
+      "oauthCancelled": "Se canceló el inicio de sesión con Google. Puede intentarlo de nuevo o usar un código por correo.",
+      "oauthFailed": "No se pudo completar el inicio de sesión con Google. Por favor intente de nuevo.",
+      "sessionCookieBlocked": "El inicio de sesión fue exitoso, pero su navegador no guardó la cookie de sesión. Revise la configuración de cookies e intente de nuevo.",
+      "generic": "Algo salió mal. Por favor intente de nuevo."
+    }
   },
   "roles": {
     "member": "Miembro",
@@ -37,7 +70,7 @@
   "home": {
     "pageTitle": "Inicio | Sociedad de San Vicente de Paúl - Conferencia Mother Theresa | Página de Miembros",
     "heading": "Inicio del Portal de Miembros",
-    "signedInAs": "Sesión local como {{name}} ({{roles}})",
+    "signedInAs": "Sesión iniciada como {{name}} ({{roles}})",
     "quickLinksHeading": "Enlaces Rápidos",
     "quickLinksConfigHint": "Configurado localmente en {{file}} (título y URL).",
     "badgeExternal": "Externo ↗",

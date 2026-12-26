@@ -1,6 +1,28 @@
 import { OFFICER_ROLES, type Role } from '../types/portal';
 
 /**
+ * Display hierarchy from highest-ranking role to lowest.
+ * All roles remain active for permission checks.
+ */
+export const ROLE_PRIORITY: readonly Role[] = [
+  'portal-admin',
+  'president',
+  'vice-president',
+  'treasurer',
+  'secretary',
+  'call-intake',
+  'member',
+] as const;
+
+/**
+ * Returns the highest-ranking role for display purposes,
+ * falling back to 'member' if the list is empty.
+ */
+export function getHighestRole(roles: readonly Role[]): Role {
+  return ROLE_PRIORITY.find((role) => roles.includes(role)) ?? 'member';
+}
+
+/**
  * Returns true when the user holds any conference officer role
  * (president, vice-president, treasurer, or secretary).
  */

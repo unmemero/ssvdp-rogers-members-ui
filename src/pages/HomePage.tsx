@@ -3,7 +3,8 @@ import { Badge, Card, Code, Group, SimpleGrid, Stack, Text, Title } from '@manti
 import { Trans, useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
 import quickLinksData from '../data/quicklinks.json';
-import { useMockAuth } from '../context/MockAuthContext';
+import { useAuthenticatedUser } from '../context/AuthContext';
+import { getHighestRole } from '../lib/permissions';
 import { SSVP_COLORS } from '../theme';
 import type { QuickLink } from '../types/portal';
 
@@ -15,13 +16,14 @@ function isExternalUrl(url: string): boolean {
 
 export function HomePage() {
   const { t, i18n } = useTranslation();
-  const { currentUser, activeRoles } = useMockAuth();
+  const user = useAuthenticatedUser();
 
   useEffect(() => {
     document.title = t('home.pageTitle');
   }, [t, i18n.language]);
 
-  const roleSummary = activeRoles.map((role) => t(`roles.${role}`)).join(', ');
+  const displayName = user.displayName || user.name;
+  const highestRoleLabel = t(`roles.${getHighestRole(user.roles)}`);
 
   return (
     <Stack gap="xl">
@@ -38,7 +40,7 @@ export function HomePage() {
         <Text c={SSVP_COLORS.text}>
           <Trans
             i18nKey="home.signedInAs"
-            values={{ name: currentUser.name, roles: roleSummary }}
+            values={{ name: displayName, roles: highestRoleLabel }}
             components={{ strong: <strong /> }}
           />
           {` `}

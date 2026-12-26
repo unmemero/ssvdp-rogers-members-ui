@@ -1,25 +1,4 @@
-import type { MockUser, SignupSheet } from '../types/portal';
-
-export const MOCK_USERS: readonly MockUser[] = [
-  {
-    id: 'member-maria',
-    name: 'Maria Lopez',
-    email: 'maria.lopez@svdprogers.org',
-    roles: ['member'],
-  },
-  {
-    id: 'member-john',
-    name: 'John Smith',
-    email: 'john.smith@svdprogers.org',
-    roles: ['member', 'treasurer'],
-  },
-  {
-    id: 'member-elena',
-    name: 'Elena Garcia',
-    email: 'elena.garcia@svdprogers.org',
-    roles: ['member', 'call-intake'],
-  },
-] as const;
+import type { SignupSheet } from '../types/portal';
 
 export const INITIAL_SIGNUP_SHEETS: SignupSheet[] = [
   {
